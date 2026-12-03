@@ -76,6 +76,7 @@
         <h2>Before the next build</h2>
         <p>The questions to answer <em>before</em> writing code &mdash; each one cheap to answer now and expensive to discover later. Distilled from the Barkhaus retrospective and this walkthrough; it grows as later deep-dives add lessons. The point isn&rsquo;t to answer perfectly &mdash; some complexity only emerges &mdash; but the questions whose wrong answers are expensive to reverse (2, 3, 4, 6, 8) should get a deliberate answer up front, and whatever is most likely to grow should get a clean boundary around it. The answers feed step 1 of <a href="#day-zero">Day zero</a> below.</p>
 
+        <p><strong>Small app, real write boundary:</strong> the <a href="deep-dives.html#setlog-santa">Setlog Santa lab</a> separates valid allocations, participant authorization and uncertain-write recovery. Test stale concurrent choices and lost responses; do not treat a hidden counter, closed card or calendar reminder as an API rule. Record schema exposure and operator reset behavior before release.</p>
         <p><strong>Prototype checkpoint:</strong> the <a href="deep-dives.html#lab-ab-prototype">Angat Buhay content visibility lab</a> shows how public and admin surfaces can share a rule before a backend exists. Record which actions are simulated, which data is public, and where list, detail, preview, and write authorization will live before replacing fixtures with real content.</p>
         <p><strong>Static prototype release checks:</strong> use the <a href="deep-dives.html#ab-map-media">map/media lesson</a> to verify derived-data joins, fallback media and the actual delivered security policy. Use the <a href="deep-dives.html#kenjso-prototype">Kenj So routing lesson</a> to test deep links, browser history, failed shared requests, keyboard focus and reduced-motion fallbacks. Extend those checks with <a href="deep-dives.html#kenjso-cache-history">warm-cache dependency updates, unlisted direct links and nested viewer Back/Forward</a>. For ingestion, reconcile the <a href="deep-dives.html#sansayaw-clique-validation">merged parser contract</a> with admin allowlists and queue support before claiming an end-to-end release.</p>
         <p><strong>Compatibility and repair checks:</strong> exercise <a href="deep-dives.html#ab-route-compatibility">old URLs with query, fragment and Back navigation</a>, and saved preferences after disabling a control. For ingestion, separate <a href="deep-dives.html#sansayaw-axis-products">transport success, parsed coverage and aggregate job status</a>. A parser correction that changes identity needs a <a href="deep-dives.html#sansayaw-ember-repair">guarded record/alias repair plan</a> before the first corrected import.</p>
@@ -1205,7 +1206,7 @@ Name the measurable condition that would make the decision wrong.
     <a class="next" href="ai.html"><small>Next</small>Part IV &middot; AI development</a>
   </nav>
 
-  <footer>The Build So Far &middot; v68 &middot; 1 Dec 2026 &middot; <a href="index.html">all parts</a></footer>
+  <footer>The Build So Far &middot; v69 &middot; 4 Dec 2026 &middot; <a href="index.html">all parts</a></footer>
 </div>
 </body>
 </html>

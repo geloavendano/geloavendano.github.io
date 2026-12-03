@@ -154,7 +154,7 @@
         <h3>The house stack &mdash; and when it strains</h3>
         <p>The four real products are all the same deliberate choice: a frontend that&rsquo;s just files, <strong>one managed backend</strong> (Supabase), a <strong>frontend host</strong> (Vercel or Cloudflare Pages), and a few <strong>rented services</strong> for the specialist jobs (payments, email, error tracking). The diagram in <a href="#pattern">The recurring pattern</a> is this stack.</p>
         <ul class="findings">
-          <li><b>Great at:</b> one or two people shipping fast; near-zero fixed cost; no servers to patch or scale. Each product <em>can</em> be fully isolated in its own project &mdash; though in this portfolio only Barkhaus is; the other three share one.</li>
+          <li><b>Great at:</b> one or two people shipping fast; near-zero fixed cost; no servers to patch or scale. Each product <em>can</em> be fully isolated in its own project &mdash; though in this portfolio only Barkhaus is; MVL, Bonado and Sansayaw share one. The new <a href="deep-dives.html#setlog-santa">Setlog Santa migration</a> also targets that shared project; deployment remains unverified.</li>
           <li><b>Strains when:</b> you need heavy background processing, operations that must all-succeed-or-all-fail across several services at once, very high traffic on a tight latency budget, or you outgrow a vendor &mdash; moving off it is real work (&ldquo;lock-in&rdquo;).</li>
           <li><b>Roads not taken:</b> one large backend application (Rails / Django / Laravel) &mdash; more structure, one thing to deploy, but a server to run; a hand-built API (Node / Go) &mdash; total control, total maintenance; big-cloud serverless (AWS Lambda &amp; friends) &mdash; endlessly flexible, and a part-time job to operate. At this portfolio&rsquo;s scale the house stack is the right call &mdash; Barkhaus&rsquo;s own retrospective says so in as many words.</li>
         </ul>
@@ -418,6 +418,7 @@
 
       <section id="stack-map">
         <h2>The stack map</h2>
+        <p><strong>Constraints and authorization answer different questions:</strong> <a href="deep-dives.html#setlog-santa-allocation">Setlog Santa</a> preserves a complete allocation behind each allowed pick, then rechecks under a write lock. Its separate <a href="deep-dives.html#setlog-santa-trust">caller-identity gap</a> shows why a valid mutation is not necessarily an authorized one.</p>
         <p><strong>A deliberately small stack:</strong> the <a href="deep-dives.html#kenjso-prototype">Kenj So prototype</a> fills the surface with browser modules and static JSON, keeps navigation in URL/history state, and uses optional WebGL artwork. A backend is absent in this snapshot; error recovery, accessibility and asset provenance still need owners.</p>
         <p>The recurring pattern above is <em>one</em> way to fill in a working system. This is the whole menu. Every piece of working software has the same set of <strong>slots</strong>. What differs is who fills each one: you, a rented service, or nobody (and "nobody" still counts as an answer). The slots group into seven bands, and each band answers one question.</p>
 
@@ -855,7 +856,7 @@
     <a class="next" href="deep-dives.html"><small>Next</small>Part II &middot; The deep-dives</a>
   </nav>
 
-  <footer>The Build So Far &middot; v68 &middot; 1 Dec 2026 &middot; <a href="index.html">all parts</a></footer>
+  <footer>The Build So Far &middot; v69 &middot; 4 Dec 2026 &middot; <a href="index.html">all parts</a></footer>
 </div>
 </body>
 </html>

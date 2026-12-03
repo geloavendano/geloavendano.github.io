@@ -36,6 +36,7 @@
     <nav class="toc" aria-label="On this page">
       <p>On this page</p>
       <a href="#landscape">The landscape</a>
+      <a href="#setlog-santa">Setlog Santa</a> <a href="#setlog-santa-trust">Draw trust boundary</a>
       <a href="#barkhaus">A &nbsp;Barkhaus</a> <a href="#barkhaus-fee-projection">Fee projections</a> <a href="#barkhaus-indexing-gate">Indexing gates</a> <a href="#barkhaus-orders-release">Orders &amp; release gates</a> <a href="#barkhaus-expiring-notice">Expiring notices</a> <a href="#barkhaus-saved-pets">Saved-pet scope</a>
       <a href="#mvl">B &nbsp;MVL 2026</a>
       <a href="#lab-mvl-feedback">Feedback word clouds</a>
@@ -113,6 +114,15 @@
                 <td><span class="pill pill--proto">In build</span></td>
               </tr>
               <tr>
+                <td class="grp"><a href="#setlog-santa">Setlog Santa</a><span>gift exchange</span></td>
+                <td>Keep a five-person draw completable</td>
+                <td>Static HTML + browser JavaScript</td>
+                <td>Unverified</td>
+                <td>Supabase schema (shared target)</td>
+                <td>&mdash;</td>
+                <td><span class="pill pill--proto">Committed; deployment unverified</span></td>
+              </tr>
+              <tr>
                 <td class="grp">Demos &amp; personal<span>prototypes and references</span></td>
                 <td>Health-record and CMS prototypes, a portfolio, a dashboard proxy, scaffolds</td>
                 <td>Various</td>
@@ -124,7 +134,7 @@
             </tbody>
           </table>
         </div>
-        <p style="font-size:13px;color:var(--muted)">A quiet but important fact: only <strong>Barkhaus</strong> has its own Supabase project. <strong>Sansayaw, MVL, and Bonado all share one project</strong> (each walled into its own database schema). Cheap to set up; it means three live products share one quota, one login config, and one blast radius &mdash; see the MVL and Bonado deep-dives.</p>
+        <p style="font-size:13px;color:var(--muted)">A quiet but important fact: only <strong>Barkhaus</strong> has its own Supabase project. <strong>Sansayaw, MVL, and Bonado all share one project</strong> (each walled into its own database schema). Cheap to set up; it means three live products share one quota, one login config, and one blast radius &mdash; see the MVL and Bonado deep-dives. <a href="#setlog-santa">Setlog Santa</a>&rsquo;s committed migration also targets that shared project; its application is unverified, so the deployed product count is not assumed to have changed.</p>
 
         <div class="learning-outcome">
           <h3>How to read the repository maps</h3>
@@ -2843,6 +2853,46 @@ Back → close project, restore page focus</code></pre></div>
         <div class="exercise-step"><b>Verify &amp; carry forward</b><p>Exercise direct links, Next, Back, Forward, Escape and an unknown slug; delay or reject the data request and change routes before it resolves. Tab through an open overlay. Disable WebGL, enable reduced motion and hide the tab; verify that content remains usable and frames stop. Separate a shared data cache from retry policy, a URL from a rendered route, and an attractive asset from its reproducible source pipeline.</p></div>
         <div class="source-trail"><strong>Source trail</strong><br><code>README.md</code> &rarr; <code>app.js / work.js</code> &rarr; <code>projects.js / grid.js</code> &rarr; <code>project-view.js::show / hide / closeProject / initProjectView</code>. Artwork: <code>hero-sweep.js::timeline / start</code> and <code>sketches.js</code>.</div>
       </section>
+      <section class="group" id="setlog-santa">
+        <h2>Setlog Santa &middot; valid choices and trusted callers</h2>
+        <p><strong>Learning objective:</strong> distinguish a valid allocation from an authorized action. New repository <code>setlog-santa</code> is a five-person gift exchange: a static HTML page calls four PostgreSQL functions through Supabase&rsquo;s Data API. Reviewed at main <a href="https://github.com/geloavendano/setlog-santa/commit/1c10f0f">1c10f0f</a> on 4 Dec 2026. The committed migration targets a separate <code>setlog_santa</code> schema on the existing Sansayaw project; applied SQL, exposed-schema settings and application hosting are unverified. No participant identities or actual picks are reproduced here.</p>
+        <figure class="repo-map">
+          <div class="repo-map__intro"><strong>Three files, three responsibilities.</strong> No framework build, SDK dependency or separate application server is committed.</div>
+          <div class="repo-map__body"><ul class="repo-tree" aria-label="Setlog Santa repository structure">
+            <li><div class="file-node"><span class="file-kind">html/js</span><code>index.html</code><span class="file-purpose">inline styling, screen state, fetch-based RPC calls, countdown and optional animation</span></div></li>
+            <li><div class="file-node"><span class="file-kind">sql</span><code>migration_setlog_santa.sql</code><span class="file-purpose">people, draws, valid assignments, four functions and execution grants</span></div></li>
+            <li><div class="file-node"><span class="file-kind">sql</span><code>reset_picks.sql</code><span class="file-purpose">operator preview, destructive draw deletion and remaining-row check</span></div></li>
+          </ul></div>
+        </figure>
+        <h3 id="setlog-santa-allocation">Keep a complete solution behind every choice</h3>
+        <p><code>people</code> defines the fixed roster. <code>draws</code> makes giver a primary key, recipient unique, both names foreign keys, and self-gifting invalid. Those constraints prevent duplicate or malformed pairs; they cannot alone prove that the remaining people can finish. <code>valid_assignments</code> stores complete allowed pairings, one row per giver per assignment ID. The migration enumerates five-person permutations, removes self-gifts and applies two group-specific restrictions. Synthetic enumeration yields 44 no-self assignments and 42 after those restrictions.</p>
+        <p><code>options(p_giver)</code> keeps only complete assignments agreeing with <em>every</em> saved pick, then returns their distinct recipients for this giver. A displayed choice therefore has at least one possible completion at the time of the read. People choose explicitly; this is not a uniformly random draw. The generator is hardcoded to five positions and its roster/rules: adding a person row alone does not generalize it. Enumeration grows factorially, so this approach fits a tiny fixed group, not an arbitrary event size.</p>
+        <figure class="diagram">
+          <div class="snippet"><p class="snippet-label">Browser choices, database authority</p><pre><code>status() → choose a giver → options(giver)
+                                   ↓
+confirm recipient → choose(giver, recipient)
+                    lock draws → recheck options → insert
+                                   ↓
+                    reveal result / refresh after error
+later lookup → my_pick(giver)</code></pre></div>
+          <figcaption>The page posts JSON to an RPC route with <code>Content-Profile: setlog_santa</code>. The database owns the allocation rule; the browser owns prompts and presentation. The four functions are status, options, choose and my_pick, despite an older client comment saying two.</figcaption>
+        </figure>
+        <p><code>choose()</code> takes an <code>EXCLUSIVE</code> table lock before checking the giver, repeat picks and current options, then inserts within the function call&rsquo;s transaction. Two individually valid stale choices may be incompatible together; serializing the recheck closes that gap. PostgreSQL&rsquo;s <a href="https://www.postgresql.org/docs/current/explicit-locking.html">lock compatibility rules</a> allow ordinary reads during this lock while excluding competing writers. An options response can therefore become stale; it is a proposal, not a reservation. The coarse lock is reasonable for five picks but serializes every draw using this table.</p>
+        <h3 id="setlog-santa-trust">Hidden UI is not participant authorization</h3>
+        <p>The migration enables RLS without table policies, revokes default function execution from <code>PUBLIC</code>, then explicitly grants all four functions to <code>anon</code> and <code>authenticated</code>. The functions use <code>SECURITY DEFINER</code> with a fixed search path. <a href="https://supabase.com/docs/guides/database/functions#secure-a-database-function">Supabase&rsquo;s function guidance</a> explains that these execute with their creator&rsquo;s privileges; role-level execution grants do not establish row ownership.</p>
+        <p><strong>The committed API trusts the supplied giver name.</strong> There is no session-to-participant or secret-capability check in <code>choose()</code> or <code>my_pick()</code>. A caller allowed to invoke them can submit another giver or request their recipient. <code>status()</code> also returns every completion flag. Commit <a href="https://github.com/geloavendano/setlog-santa/commit/e5b5954">e5b5954</a> removes the visible picked counter, but does not remove this API information. RLS on the underlying tables does not make these privileged function responses private. This is an honor-system boundary, not a reusable private-exchange authorization design.</p>
+        <p>Commit <a href="https://github.com/geloavendano/setlog-santa/commit/1c10f0f">1c10f0f</a> shows a closed card when the fetched nonempty roster has all completion flags set; lookup remains available. This is computed UI state, not a durable server event status. The December reminder uses the viewer&rsquo;s local date and hides after the deadline; neither RPC enforces that date. Hiding a reminder, closing a screen and rejecting writes are separate rules.</p>
+        <h3 id="setlog-santa-recovery">Release and recovery are part of the small app</h3>
+        <p>Publishing the page alone is insufficient: the one-time SQL and <a href="https://supabase.com/docs/guides/api/using-custom-schemas">custom-schema exposure</a> must also agree with the client. The migration is not a replay-safe upgrade script: its tables and seed setup cannot simply be rerun. Its stated shared-project target adds another potential quota and operational dependency, even though the schema name separates objects. The reset script deletes all draw rows while keeping roster, rules and functions; it provides no application undo or enforced maintenance window. Preview, deletion and count are separate statements. Rehearse recovery with synthetic data and explicitly coordinate writes before any operator reset.</p>
+        <p>A failed HTTP response does not prove a pick failed to commit. The browser refreshes options after an error; if the insert succeeded but its response was lost, the giver has no options left and sees an empty-list message. Returning to the roster and using lookup can recover the saved result. There is no idempotent replay response, polling or request-generation guard; overlapping option requests can also render a response for a previously selected giver. The database recheck protects allocation validity, but it cannot make the browser&rsquo;s state accurate.</p>
+        <div class="guided-lab">
+          <h3>Practice with five synthetic participants</h3>
+          <p>Use A&ndash;E, prohibit the A/B mutual swap and a closed C/D/E trio. Enumerate all complete solutions and check that every offered choice leaves at least one completion. In an isolated database, race two stale options, duplicate a pick and lose the success response; inspect constraints and recovery separately. Exercise supplied names for other participants to expose the authorization assumption, then design an authenticated identity or per-participant capability check. Test initial-load failure, all-picked lookup, date boundaries and an operator reset racing a pick.</p>
+          <p><strong>Carry forward:</strong> state the allocation invariant, enforce it inside the write transaction, authenticate the actor separately, and give uncertain writes a recovery path. Add these checks to the existing <a href="together.html#templates">feature X-ray</a> and <a href="together.html#production-readiness">production-readiness checklist</a>. A hidden control proves none of these properties.</p>
+        </div>
+        <div class="source-trail"><strong>Source trail</strong><br><a href="https://github.com/geloavendano/setlog-santa/commit/4f84195">4f84195</a>: <code>migration_setlog_santa.sql::valid / options / choose / my_pick</code> &rarr; <code>index.html::rpc / loadStatus / loadOptions / pick / choose</code>; <code>reset_picks.sql</code>. Later commits change the counter and closed-state UI. Source behavior reviewed; no live database reads or writes performed.</div>
+      </section>
+
     </main>
   </div>
 
@@ -2851,7 +2901,7 @@ Back → close project, restore page focus</code></pre></div>
     <a class="next" href="together.html"><small>Next</small>Part III &middot; Build playbook</a>
   </nav>
 
-  <footer>The Build So Far &middot; v68 &middot; 1 Dec 2026 &middot; <a href="index.html">all parts</a></footer>
+  <footer>The Build So Far &middot; v69 &middot; 4 Dec 2026 &middot; <a href="index.html">all parts</a></footer>
 </div>
 </body>
 </html>
