@@ -1070,6 +1070,7 @@ Name the measurable condition that would make the decision wrong.
         <p><strong>Account lifecycle checks:</strong> the <a href="deep-dives.html#sansayaw-browser-accounts">browser account lesson</a> adds delayed-response and user-switch tests to optimistic writes; the <a href="deep-dives.html#sansayaw-account-deletion">deletion flow</a> separates provider revocation, product data, and shared login. The <a href="deep-dives.html#sansayaw-user-repoint">identity repair RPC</a> shows why a transaction inside one step does not make a whole workflow atomic. Add those checks to the existing release checklist; verify migrations before enabling the UI.</p>
         <p><strong>New worked boundaries:</strong> <a href="deep-dives.html#sansayaw-source-selection">selected scraper runs</a> show why job success differs from source freshness. The <a href="deep-dives.html#sansayaw-feed-migration">manual-to-feed migration</a> adds a release check: preserve source identity, retire the old supplier, and verify per-source coverage even when the job is green. The <a href="deep-dives.html#lab-sansayaw-android">Android lab</a> separates background execution, signing, verified links, and launch-state recovery. The <a href="deep-dives.html#lab-mvl-feedback">feedback lab</a> shows why a report must preserve its measurement definition and access boundary.</p>
         <h2>Production readiness: prove the app can be operated</h2>
+        <p><strong>Compatible payloads and timed features:</strong> the <a href="deep-dives.html#sansayaw-venue-city">venue-city lesson</a> separates stricter new forms from a database contract that still accepts installed older clients. Verify discovery after saving, including degraded city loading. The <a href="deep-dives.html#sansayaw-season-policy">seasonal-policy example</a> adds two release checks: clear preview build overrides, and test cached sessions across the date boundary.</p>
         <p><strong>Worked examples:</strong> the <a href="deep-dives.html#lab-sansayaw-registration">Sansayaw registration rollout</a> traces a nullable field through a migration, view, scraper, cache, and two readers. Its broad insert retry shows why compatibility fallbacks need precise error matching. The <a href="deep-dives.html#lab-sansayaw-analytics">analytics lab</a> distinguishes action attempts, load timing, data disclosure, and operational alerts.</p>
         <p>A release checklist asks whether one change is safe to ship. Production readiness asks whether the <em>whole product</em> can survive real users, real data, dependency failures, and an incident. Complete it before first launch, then repeat the relevant parts before a major event, payment launch, migration, or expected traffic spike.</p>
 
@@ -1206,7 +1207,7 @@ Name the measurable condition that would make the decision wrong.
     <a class="next" href="ai.html"><small>Next</small>Part IV &middot; AI development</a>
   </nav>
 
-  <footer>The Build So Far &middot; v69 &middot; 4 Dec 2026 &middot; <a href="index.html">all parts</a></footer>
+  <footer>The Build So Far &middot; v70 &middot; 5 Dec 2026 &middot; <a href="index.html">all parts</a></footer>
 </div>
 </body>
 </html>
