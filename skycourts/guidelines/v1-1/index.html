@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estancia SkyCourts · Brand Guidelines v1.1</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/favicon-navy-small.svg">
+<style>
+@font-face { font-family: 'Italiana'; src: url(fonts/Italiana-Regular.ttf) format('truetype'); font-display: swap; }
+@font-face { font-family: 'Geist'; src: url(fonts/Geist.ttf) format('truetype'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url(fonts/GeistMono.ttf) format('truetype'); font-weight: 100 900; font-display: swap; }
+:root {
+  --navy: #2C4159; --midnight: #18222F; --travertine: #E4D6C5; --linen: #F3EDE4; --teak: #6E5240; --sky: #A9C1D6; --gold: #D4B26A; --estgold: #85621F;
+  --page: #F3EDE4; --ink: #2C4159; --body: #3B4350; --muted: #6E5240; --rule: #D9CDBD; --card: #EBE2D6;
+  --display: 'Italiana', Didot, 'Bodoni 72', serif; --sans: 'Geist', 'Helvetica Neue', Arial, sans-serif; --mono: 'Geist Mono', ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--page); color: var(--body); font-family: var(--sans); font-size: 16px; line-height: 1.6; }
+a { color: var(--navy); }
+img { max-width: 100%; }
+
+.cover { background: var(--navy); color: var(--linen); padding: 96px max(24px, env(safe-area-inset-left, 0px)) 72px; }
+.cover .in { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px; }
+.cover img.logo { width: min(620px, 100%); height: auto; display: block; }
+.cover .meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; border-top: 1px solid rgba(243,237,228,0.25); padding-top: 24px; }
+.cover .tag { font-family: var(--display); font-size: clamp(34px, 5vw, 56px); letter-spacing: 0.06em; text-transform: uppercase; line-height: 1; color: var(--travertine); }
+.cover .ver { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sky); text-align: right; line-height: 1.9; }
+.cover .ver a { color: var(--sky); }
+
+.layout { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; padding: 64px max(24px, env(safe-area-inset-left, 0px)) 120px; }
+nav.toc { position: sticky; top: 24px; align-self: start; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+nav.toc .h { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+nav.toc a { text-decoration: none; color: var(--body); padding: 4px 0; display: flex; gap: 10px; }
+nav.toc a span { font-family: var(--mono); font-size: 12px; color: var(--muted); width: 20px; }
+nav.toc a:hover { color: var(--navy); }
+main { display: flex; flex-direction: column; gap: 112px; min-width: 0; }
+section { display: flex; flex-direction: column; gap: 28px; scroll-margin-top: 24px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(40px, 5vw, 60px); line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); text-wrap: balance; }
+h3 { margin: 12px 0 0; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); }
+p { margin: 0; max-width: 68ch; }
+.lede { font-size: 18px; color: var(--body); }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.qual { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figcaption { font-size: 13px; color: var(--muted); line-height: 1.45; }
+figcaption b { color: var(--ink); font-weight: 600; }
+.panel { display: flex; align-items: center; justify-content: center; padding: 48px 32px; min-height: 200px; }
+.panel img { width: min(480px, 90%); height: auto; display: block; }
+.rules { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 70ch; }
+.note { border-left: 2px solid var(--gold); padding: 4px 0 4px 16px; font-size: 15px; max-width: 70ch; }
+.note.q { border-color: var(--navy); }
+
+/* at a glance */
+.glance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.gl { background: var(--card); padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.gl .k { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.gl .v { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 120px; }
+.gl p { font-size: 13px; line-height: 1.45; color: var(--body); }
+.gl ol { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; display: flex; flex-direction: column; gap: 6px; }
+
+/* logo */
+.clear { position: relative; background: var(--travertine); padding: 56px; display: flex; justify-content: center; }
+.clear .box { position: relative; outline: 1.5px dashed rgba(44,65,89,0.55); width: min(640px, 100%); container-type: inline-size; }
+.clear .box .pad { padding: 4.13cqi; }
+.clear .box img { width: 100%; height: auto; display: block; }
+.clear .x { position: absolute; font-family: var(--mono); font-size: 12px; color: var(--navy); background: var(--travertine); padding: 0 4px; }
+.donts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.dont { position: relative; display: flex; align-items: center; justify-content: center; height: 170px; overflow: hidden; background: var(--travertine); }
+.dont img { width: 70%; height: auto; }
+.dont::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1.5px), #B4433A calc(50% - 1.5px), #B4433A calc(50% + 1.5px), transparent calc(50% + 1.5px)); opacity: .8; }
+.cuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.cut { display: flex; flex-direction: column; }
+.cut .pair { display: grid; grid-template-columns: 1fr 1fr; }
+.cut .pair > div { display: flex; align-items: center; justify-content: center; padding: 30px 12px; }
+.cut img { width: 150px; height: auto; display: block; }
+
+/* colour */
+.tier { display: grid; gap: 16px; }
+.tier.t3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tier.t2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sw { display: flex; flex-direction: column; background: #FBF8F3; border: 1px solid var(--rule); min-width: 0; }
+.sw .chip { height: 132px; display: flex; align-items: flex-end; padding: 12px; font-family: var(--mono); font-size: 12px; }
+.tier.core .chip { height: 180px; }
+.sw .info { padding: 12px 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.sw .nm { font-weight: 600; color: var(--ink); }
+.sw .codes { font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.5; }
+.sw .role { font-size: 13px; line-height: 1.45; }
+.mix { display: flex; height: 56px; border: 1px solid var(--rule); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.tablewrap { overflow-x: auto; }
+th { text-align: left; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+td { padding: 10px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td b { color: var(--ink); font-weight: 600; }
+.sample { display: inline-flex; align-items: center; justify-content: center; width: 96px; height: 36px; font-weight: 500; font-size: 15px; }
+
+/* type */
+.spec { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding: 28px 0; border-top: 1px solid var(--rule); align-items: baseline; }
+.spec .k { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.spec .k b { color: var(--ink); font-size: 15px; }
+.spec .v { color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+
+/* posters */
+.frame { position: relative; width: 100%; aspect-ratio: 1080 / 1350; overflow: hidden; box-shadow: 0 10px 28px rgba(24,34,47,0.16); }
+.canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; transform-origin: 0 0; overflow: hidden; }
+.canvas > * { position: absolute; }
+.canvas .hl { font-family: var(--display); text-transform: uppercase; letter-spacing: .05em; line-height: .92; white-space: nowrap; }
+.canvas .when { font-family: var(--sans); font-weight: 500; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+.canvas .so { right: 72px; bottom: 64px; display: flex; flex-direction: column; align-items: flex-end; }
+.canvas .so img { width: 290px; max-width: none; display: block; }
+.canvas .so .url { font-family: var(--mono); font-size: 26px; letter-spacing: .1em; margin: 16px -3px 0 0; }
+.photo { width: 100%; height: auto; display: block; box-shadow: 0 10px 28px rgba(24,34,47,0.12); }
+.icons { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 28px; padding: 28px; background: var(--card); }
+.icons .it { display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.files .f { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--rule); color: var(--ink); font-size: 15px; }
+.files .f span { display: flex; gap: 12px; font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+.files .f a { color: var(--muted); }
+.files .f a:hover { color: var(--navy); }
+.dlrow { display: flex; flex-wrap: wrap; gap: 12px; }
+.dlbtn { display: inline-flex; gap: 14px; align-items: baseline; background: var(--navy); color: var(--linen); text-decoration: none; padding: 14px 20px; font-size: 14px; font-weight: 500; letter-spacing: .04em; }
+.dlbtn span { white-space: nowrap; font-family: var(--mono); font-size: 11px; color: var(--sky); }
+.dlbtn:hover { background: var(--midnight); }
+.shtable thead th span { display: block; font-family: var(--mono); font-weight: 400; letter-spacing: 0; text-transform: none; margin-top: 2px; }
+.shtable tbody th { text-align: left; font-size: 14px; letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--body); padding: 12px 10px; border-bottom: 1px solid var(--rule); min-width: 190px; white-space: normal; }
+.shtable tbody th b { display: block; color: var(--ink); font-weight: 600; }
+.shtable tbody th span { display: block; font-size: 12px; color: var(--muted); }
+.shtable td { vertical-align: bottom; }
+.shz { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; text-decoration: none; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.shz .th { display: block; width: 56px; background: #CFC3B4 url(assets/venue-walkway.jpg) center / cover; overflow: hidden; }
+.shz .th img { width: 100%; height: 100%; display: block; }
+.shz:hover { color: var(--navy); }
+.change { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 8px 24px; padding: 18px 0; border-top: 1px solid var(--rule); }
+.change b { color: var(--ink); }
+footer { max-width: 1240px; margin: 0 auto; padding: 32px max(24px, env(safe-area-inset-left, 0px)) 64px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  nav.toc { position: static; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; }
+  nav.toc .h { width: 100%; }
+  .grid4, .glance, .tier.t3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid3, .donts, .qual { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .grid2, .grid3, .donts, .files, .qual, .glance, .cuts, .tier.t3, .tier.t2 { grid-template-columns: minmax(0, 1fr); }
+  .spec, .change { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .clear { padding: 24px; }
+  .cover .ver { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="in">
+    <img class="logo" src="assets/logo-linen.svg" alt="Estancia SkyCourts">
+    <div class="meta">
+      <div class="tag">Brand guidelines</div>
+      <div class="ver">Version 1.1 · January 2027<br>Preview for review · <a href="../">v1.0 is here</a></div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Contents">
+    <div class="h">Contents</div>
+    <a href="#glance"><span>00</span>At a glance</a>
+    <a href="#brand"><span>01</span>Brand</a>
+    <a href="#logo"><span>02</span>Logo</a>
+    <a href="#mark"><span>03</span>Monogram</a>
+    <a href="#colour"><span>04</span>Colour</a>
+    <a href="#type"><span>05</span>Typography</a>
+    <a href="#curve"><span>06</span>The S-curve</a>
+    <a href="#layouts"><span>07</span>Layouts</a>
+    <a href="#photo"><span>08</span>Photography</a>
+    <a href="#apps"><span>09</span>Applications</a>
+    <a href="#files"><span>10</span>Downloads</a>
+    <a href="#changes"><span>11</span>Changes</a>
+  </nav>
+
+  <main>
+    <section id="glance" aria-labelledby="h-glance">
+      <div class="eyebrow">00 · At a glance</div>
+      <h2 id="h-glance">The system on one page</h2>
+      <div class="glance">
+        <div class="gl"><div class="k">Logo</div><div class="v" style="background: var(--travertine); padding: 24px"><img src="assets/logo-navy.svg" alt="Logo" style="width: 86%"></div><p>One logo, one colour at a time. Court Navy on light, Linen on dark.</p></div>
+        <div class="gl"><div class="k">Monogram</div><div class="v" style="gap: 18px"><img src="assets/avatar-navy.svg" width="104" height="104" alt="Avatar"><img src="assets/favicon-navy.svg" width="64" height="64" alt="App icon"></div><p>The O, ball and swoosh. For avatars, icons and anything too small for the logo.</p></div>
+        <div class="gl"><div class="k">Colour</div><div class="v" style="align-items: stretch"><div style="display: flex; width: 100%; min-height: 120px"><i style="flex: 30; background: var(--travertine)"></i><i style="flex: 20; background: var(--linen)"></i><i style="flex: 24; background: var(--navy)"></i><i style="flex: 9; background: var(--midnight)"></i><i style="flex: 12; background: var(--teak)"></i><i style="flex: 5; background: var(--gold)"></i></div></div><p>Court &amp; Teak. Mostly stone and navy, a little teak, gold kept scarce.</p></div>
+        <div class="gl"><div class="k">Type</div><div class="v" style="flex-direction: column; gap: 10px; color: var(--ink)"><span style="font-family: var(--display); font-size: 44px; letter-spacing: .05em; line-height: 1">OPEN PLAY</span><span style="font-size: 12px; font-weight: 500; letter-spacing: .16em">SATURDAY · 6 PM</span></div><p>Italiana for one big headline. Geist for everything else.</p></div>
+        <div class="gl"><div class="k">S horizon</div><div class="v" style="align-items: stretch"><svg viewBox="0 0 300 130" width="100%" preserveAspectRatio="none" role="img" aria-label="S horizon field" style="background: #CFC3B4 url(assets/venue-walkway.jpg) center 30% / cover"><path id="gl-field" fill="#2C4159" d=""></path></svg></div><p>The logo’s swoosh as a solid field along the bottom. Text lives inside it.</p></div>
+        <div class="gl"><div class="k">Five rules</div><ol><li>The logo never sits on a photo.</li><li>One headline per layout.</li><li>Nothing is typeset on a photo.</li><li>One S-curve, at the bottom.</li><li>Photos in natural colour.</li></ol></div>
+      </div>
+    </section>
+
+    <section id="brand" aria-labelledby="h-brand">
+      <div class="eyebrow">01 · Brand</div>
+      <h2 id="h-brand">A club on the roof</h2>
+      <p class="lede">Estancia SkyCourts is rooftop pickleball at Estancia, Capitol Commons, in Ortigas: covered and open-air courts with the city on the horizon and a lounge for after the game.</p>
+      <p>The brand should feel like a club more than a sports facility. Every piece of communication should carry five qualities:</p>
+      <div class="qual">
+        <div class="note q"><b>Lifestyle.</b> The game is part of a good day, not the whole of it.</div>
+        <div class="note q"><b>Elevated.</b> Literally up there. Calm, confident, never loud.</div>
+        <div class="note q"><b>Social.</b> Open play, rotating partners, regulars.</div>
+        <div class="note q"><b>Club.</b> Members-first in tone, welcoming to guests.</div>
+        <div class="note q"><b>Scenic.</b> Sky, skyline and light do a lot of the work.</div>
+      </div>
+      <p>In practice: generous space, one display face used large, a quiet palette taken from the venue itself, and a single gesture, the S-curve from the logo, used sparingly.</p>
+      <h3>Writing the name</h3>
+      <ul class="rules">
+        <li><b>Estancia SkyCourts</b> on first mention. <b>SkyCourts</b> after that.</li>
+        <li>One word, capital S and capital C. Not “Sky Courts”, “Skycourts” or “SKYCOURTS” in running text.</li>
+        <li>All capitals only inside the logo itself.</li>
+      </ul>
+      <p class="note">To confirm with the client: this spelling, the tagline, and the web address and social handle used in the examples (<span style="font-family: var(--mono); font-size: 13px">skycourts.ph</span> is a placeholder).</p>
+    </section>
+
+    <section id="logo" aria-labelledby="h-logo">
+      <div class="eyebrow">02 · Logo</div>
+      <h2 id="h-logo">The logo</h2>
+      <p class="lede">One logo, always used whole: the ESTANCIA line above the SKYCOURTS wordmark, with the ball and the S-swoosh running through the O.</p>
+      <div class="grid2">
+        <figure><div class="panel" style="background: var(--travertine)"><img src="assets/logo-navy.svg" alt="Logo in Court Navy on Travertine"></div><figcaption><b>Primary.</b> Court Navy on Travertine, Linen or white.</figcaption></figure>
+        <figure><div class="panel" style="background: var(--navy)"><img src="assets/logo-linen.svg" alt="Logo in Linen on Court Navy"></div><figcaption><b>Reversed.</b> Linen on Court Navy, Midnight Court or Teak.</figcaption></figure>
+        <figure><div class="panel" style="background: var(--midnight)"><img src="assets/logo-gold.svg" alt="Logo in Lamplight Gold on Midnight Court"></div><figcaption><b>Occasion.</b> Lamplight Gold, on Midnight Court or Court Navy only. For evening events and premium print. Use sparingly.</figcaption></figure>
+        <figure><div style="display: grid; grid-template-columns: 1fr 1fr; flex: 1"><div class="panel" style="background: #fff; min-height: 200px"><img src="assets/logo-black.svg" alt="Logo in black"></div><div class="panel" style="background: #000; min-height: 200px"><img src="assets/logo-white.svg" alt="Logo in white"></div></div><figcaption><b>One colour.</b> Black or white, only where brand colours can’t be printed: newspaper ads, stamps, etching, a partner’s sponsor strip.</figcaption></figure>
+      </div>
+      <p>The logo is always a single colour. The ball and swoosh are never picked out in a second colour, and the logo appears only in the colours above.</p>
+
+      <h3>Two cuts: display and small</h3>
+      <p>The wordmark has very fine hairlines: the thinnest strokes are about 0.16% of the logo’s width. They look elegant large and break up small. So the logo comes in two cuts. The small cut is the same drawing with every stroke thickened slightly, so the hairlines hold.</p>
+      <div class="cuts">
+        <figure><div class="cut"><div class="pair"><div style="background: var(--linen); border: 1px solid var(--rule)"><img src="assets/logo-navy.svg" alt=""></div><div style="background: var(--navy)"><img src="assets/logo-linen.svg" alt=""></div></div></div><figcaption><b>Display cut at 150 px.</b> Too small: the S, C and swoosh start to vanish.</figcaption></figure>
+        <figure><div class="cut"><div class="pair"><div style="background: var(--linen); border: 1px solid var(--rule)"><img src="assets/logo-small-navy.svg" alt=""></div><div style="background: var(--navy)"><img src="assets/logo-small-linen.svg" alt=""></div></div></div><figcaption><b>Small cut at 150 px.</b> Same logo, hairlines twice as thick.</figcaption></figure>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Logo width</th><th>On screen</th><th>Print, dark on light</th><th>Print, light on dark · fabric</th></tr></thead>
+          <tbody>
+            <tr><td><b>Display cut</b></td><td class="num">300 px and up</td><td class="num">55 mm and up</td><td class="num">110 mm and up</td></tr>
+            <tr><td><b>Small cut</b></td><td class="num">150–300 px</td><td class="num">30–55 mm</td><td class="num">55–110 mm</td></tr>
+            <tr><td><b>Monogram</b> (section 03)</td><td class="num">under 150 px</td><td class="num">under 30 mm</td><td class="num">under 55 mm</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>These sizes keep the thinnest stroke at half a pixel on screen, 0.25 pt in positive print and 0.5 pt when reversed out of a dark colour, where ink spreads into fine lines. Embroidery can’t hold the hairlines at all: use the bold monogram (section 03).</p>
+
+      <h3>Clear space</h3>
+      <div class="clear">
+        <div class="box">
+          <div class="pad"><img src="assets/logo-navy.svg" alt="Logo with clear space marked around it"></div>
+          <span class="x" style="left: 50%; top: -9px; transform: translateX(-50%)">x</span>
+          <span class="x" style="left: -6px; top: 50%; transform: translateY(-50%)">x</span>
+          <span class="x" style="right: -6px; top: 50%; transform: translateY(-50%)">x</span>
+          <span class="x" style="left: 50%; bottom: -9px; transform: translateX(-50%)">x</span>
+        </div>
+      </div>
+      <p>Keep a margin of at least <b>x</b> on every side, where <b>x</b> is the diameter of the ball (about 4.5% of the logo’s width). Give it twice that wherever there’s room. Nothing else goes inside that space. Every downloadable logo file has the minimum margin built in.</p>
+
+      <h3>Don’t</h3>
+      <div class="donts">
+        <figure><div class="dont"><img src="assets/logo-navy.svg" alt="" style="transform: scaleX(1.35)"></div><figcaption>Stretch or squash it.</figcaption></figure>
+        <figure><div class="dont"><img src="assets/logo-navy.svg" alt="" style="transform: rotate(-12deg)"></div><figcaption>Rotate or tilt it.</figcaption></figure>
+        <figure><div class="dont" style="background: #F3EDE4"><img src="assets/logo-navy.svg" alt="" style="filter: hue-rotate(150deg) saturate(3)"></div><figcaption>Recolour it outside the five logo colours.</figcaption></figure>
+        <figure><div class="dont"><img src="assets/logo-navy.svg" alt="" style="filter: drop-shadow(6px 6px 4px rgba(0,0,0,.45))"></div><figcaption>Add shadows, glows or outlines.</figcaption></figure>
+        <figure><div class="dont" style="background: url(assets/natural-fullbleed.jpg) center 70% / cover"><img src="assets/logo-linen.svg" alt=""></div><figcaption>Place it on a photo. It goes in a solid field.</figcaption></figure>
+        <figure><div class="dont"><span style="font-family: var(--display); font-size: 34px; letter-spacing: .1em; color: var(--navy)">SKYCOURTS</span></div><figcaption>Retype the wordmark in a font.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="mark" aria-labelledby="h-mark">
+      <div class="eyebrow">03 · Monogram</div>
+      <h2 id="h-mark">Monogram and rally line</h2>
+      <p class="lede">One symbol stands in for the logo when the logo can’t be read: the monogram. The rally line is decoration, not a logo.</p>
+      <h3>Monogram</h3>
+      <div class="grid2">
+        <figure><div class="panel" style="background: var(--linen); border: 1px solid var(--rule); flex: 1"><img src="assets/monogram-navy.svg" alt="Monogram: the O with the swoosh through it and the ball above" style="width: min(320px, 70%)"></div><figcaption><b>Monogram.</b> The centrepiece of the logo, taken straight from the master file: the O, with the swoosh through it and the ball above. Always centred on the O. 15 mm / 80 px wide and up.</figcaption></figure>
+        <figure><div class="panel" style="background: var(--linen); border: 1px solid var(--rule); flex: 1"><img src="assets/monogram-bold-navy.svg" alt="Monogram, bold cut" style="width: min(320px, 70%)"></div><figcaption><b>Bold cut.</b> Thicker strokes and a simplified ball, for embroidery (45 mm wide and up), rubber stamps, engraving and anything under 15 mm.</figcaption></figure>
+      </div>
+      <div class="icons">
+        <div class="it"><img src="assets/avatar-navy.svg" width="132" height="132" alt="Avatar, navy">Avatar · default</div>
+        <div class="it"><img src="assets/avatar-travertine.svg" width="132" height="132" alt="Avatar, travertine">Light</div>
+        <div class="it"><img src="assets/avatar-midnight.svg" width="132" height="132" alt="Avatar, midnight">Occasion</div>
+        <span style="width: 12px"></span>
+        <div class="it"><img src="assets/favicon-navy.svg" width="96" height="96" alt="App icon, navy">App icon</div>
+        <div class="it"><img src="assets/favicon-navy.svg" width="48" height="48" alt="">48</div>
+        <div class="it"><img src="assets/favicon-navy-small.svg" width="32" height="32" alt="">32</div>
+        <div class="it"><img src="assets/favicon-navy-small.svg" width="16" height="16" alt="">16</div>
+      </div>
+      <p><b>Avatar, app icon and favicon</b> all use the monogram, centred on the O. One avatar across every platform, in navy, so the brand looks the same wherever people meet it. At 32 px and below, the favicon file thickens the strokes so they don’t vanish.</p>
+      <h3>Rally line</h3>
+      <div class="grid2">
+        <figure><div class="panel" style="background: var(--navy); flex: 1"><img src="assets/rally-gold.svg" alt="Rally line: the ball and swoosh" style="width: min(360px, 76%)"></div><figcaption><b>Rally line.</b> The ball and swoosh on their own. A graphic detail for sign rails, packaging, the back of merchandise, a divider in print.</figcaption></figure>
+        <div style="display: flex; flex-direction: column; gap: 14px; justify-content: center">
+          <ul class="rules">
+            <li>It decorates. It never replaces the logo or the monogram, and it is never an avatar or icon.</li>
+            <li>Once per item, large, with space around it. Don’t repeat it as a pattern.</li>
+            <li>Not in the same layout as the S horizon swoosh: that is the same gesture twice.</li>
+            <li>Navy, Linen or Lamplight Gold only.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="colour" aria-labelledby="h-colour">
+      <div class="eyebrow">04 · Colour</div>
+      <h2 id="h-colour">Court and Teak</h2>
+      <p class="lede">Every colour is taken from the venue itself: the court surface, the teak slats, the travertine walls and the light over the city.</p>
+      <h3>Core · most of every layout</h3>
+      <div class="tier t3 core" id="sw-core"></div>
+      <h3>Support · depth and warmth</h3>
+      <div class="tier t2" id="sw-support"></div>
+      <h3>Accent · a little goes a long way</h3>
+      <div class="tier t3" id="sw-accent"></div>
+      <h3>Proportion</h3>
+      <div class="mix" role="img" aria-label="Travertine and Linen 50 percent, Court Navy and Midnight 33 percent, Teak 12 percent, Gold 5 percent">
+        <div style="flex: 30; background: var(--travertine)"></div><div style="flex: 20; background: var(--linen)"></div>
+        <div style="flex: 24; background: var(--navy)"></div><div style="flex: 9; background: var(--midnight)"></div>
+        <div style="flex: 12; background: var(--teak)"></div>
+        <div style="flex: 5; background: var(--gold)"></div>
+      </div>
+      <ul class="rules">
+        <li>About half of any layout is Travertine or Linen, a third is the blues, Teak adds warmth.</li>
+        <li>Gold is an accent, never a background. One gold element per layout: Lamplight Gold on dark, Estancia Gold on light.</li>
+        <li>Linen is the page; Travertine is for panels and fields on top of it. The two are too close to carry text on each other.</li>
+        <li>Never put Teak and Court Navy on each other. They are nearly the same darkness (1.5 : 1) and the edge disappears.</li>
+      </ul>
+      <h3>Readable pairings</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Sample</th><th>Text on background</th><th>Contrast</th><th>Use for</th></tr></thead>
+          <tbody id="pairs"></tbody>
+        </table>
+      </div>
+      <p>Contrast is measured the way accessibility standards do (WCAG). 4.5 : 1 and above is safe for any text; 3 : 1 to 4.5 : 1 is for large text and the logo only.</p>
+      <h3>For print</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Colour</th><th>HEX</th><th>RGB</th><th>CMYK · coated, starting point</th></tr></thead>
+          <tbody id="cmyk"></tbody>
+        </table>
+      </div>
+      <p class="note">The CMYK values are conversions to the standard coated-paper profile (FOGRA39). Treat them as a starting point: ask the printer for a proof, and check Court Navy and Teak against the real court and decking samples. Pantone matches should be picked from a physical swatch book against that proof.</p>
+    </section>
+
+    <section id="type" aria-labelledby="h-type">
+      <div class="eyebrow">05 · Typography</div>
+      <h2 id="h-type">Members’ Club</h2>
+      <p class="lede">Three free, open-source typefaces (SIL Open Font License), so anyone can use them anywhere without licence fees. The font files are in the downloads.</p>
+      <div>
+        <div class="spec"><div class="k"><b>Italiana</b>Display · headlines only</div><div class="v" style="font-family: var(--display); font-size: clamp(44px, 7vw, 88px); line-height: 1; letter-spacing: .05em; text-transform: uppercase;">Open Play</div></div>
+        <div class="spec"><div class="k"><b>Geist Medium</b>Labels · caps, tracked +0.16em</div><div class="v" style="font-size: 16px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase;">Rooftop pickleball · Estancia, Capitol Commons</div></div>
+        <div class="spec"><div class="k"><b>Geist Regular</b>Body · sentence case</div><div class="v" style="font-size: 18px; line-height: 1.6;">Covered and open-air courts on the Estancia rooftop, with a lounge for after the game. Book a court, join open play, or bring the whole group.</div></div>
+        <div class="spec"><div class="k"><b>Geist Mono</b>Data · court numbers, times, web address</div><div class="v" style="font-family: var(--mono); font-size: 22px; letter-spacing: .06em;">COURT 03 · 18:00–22:00</div></div>
+        <div class="spec"><div class="k"><b>Geist SemiBold</b>Signage · caps, tracked +0.1em</div><div class="v" style="font-size: 26px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;">Courts 1–7 → Lockers ↑</div></div>
+      </div>
+      <h3>Sizes</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Role</th><th>Typeface</th><th>Social post · 1080 px wide</th><th>Web</th><th>Tracking</th></tr></thead>
+          <tbody>
+            <tr><td><b>Headline</b></td><td>Italiana, caps</td><td class="num">100–180 px</td><td class="num">40–64 px</td><td class="num">+0.05em</td></tr>
+            <tr><td><b>Label · date line</b></td><td>Geist Medium, caps</td><td class="num">34–40 px</td><td class="num">13–14 px</td><td class="num">+0.16em</td></tr>
+            <tr><td><b>Body</b></td><td>Geist Regular</td><td class="num">32–36 px</td><td class="num">16–18 px</td><td class="num">0</td></tr>
+            <tr><td><b>Data</b></td><td>Geist Mono, caps</td><td class="num">26–30 px</td><td class="num">12–13 px</td><td class="num">+0.08em</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="rules">
+        <li><b>Nothing smaller than 26 px on a 1080 px post.</b> On a phone that is about 9 px, the limit of comfortable reading.</li>
+        <li>Italiana is for large sizes only: 48 px / 24 pt and up. It has a single thin weight and falls apart small or over a photo.</li>
+        <li>One headline per layout, and never next to the logo at a similar size. The two are close cousins and compete.</li>
+        <li>Geist Mono is for short data only. Never sentences.</li>
+        <li>For prices and tables in Geist, turn on tabular figures so numbers line up.</li>
+      </ul>
+    </section>
+
+    <section id="curve" aria-labelledby="h-curve">
+      <div class="eyebrow">06 · Graphic element</div>
+      <h2 id="h-curve">The S-curve</h2>
+      <p class="lede">The swoosh in the logo is the brand’s one graphic gesture. Used as an edge, it cuts layouts the way the skyline cuts the sky.</p>
+      <div class="grid2">
+        <figure>
+          <div class="panel" style="background: var(--linen); border: 1px solid var(--rule); padding: 32px;">
+            <svg viewBox="0 0 520 200" width="100%" role="img" aria-label="The S-curve with its control points">
+              <rect x="40" y="30" width="440" height="120.6" fill="none" stroke="#D9CDBD" stroke-dasharray="4 4"></rect>
+              <path d="M40 150.6 C265.3 124.4 281.1 47.5 480 30" fill="none" stroke="#2C4159" stroke-width="3"></path>
+              <path d="M40 150.6 L265.3 124.4 M480 30 L281.1 47.5" stroke="#85621F" stroke-width="1.2"></path>
+              <circle cx="265.3" cy="124.4" r="5" fill="#85621F"></circle><circle cx="281.1" cy="47.5" r="5" fill="#85621F"></circle>
+              <circle cx="40" cy="150.6" r="5" fill="#2C4159"></circle><circle cx="480" cy="30" r="5" fill="#2C4159"></circle>
+              <text x="40" y="180" font-family="Geist Mono, monospace" font-size="12" fill="#6E5240">width 3.65</text>
+              <text x="488" y="94" font-family="Geist Mono, monospace" font-size="12" fill="#6E5240">1</text>
+            </svg>
+          </div>
+          <figcaption><b>Geometry.</b> One cubic Bézier, traced from the logo. In a box of width 1 and height 1 (y down): start (0, 1), control points (0.512, 0.783) and (0.548, 0.145), end (1, 0). Keep the box at 3.65 : 1 and the curve always rises left to right.</figcaption>
+        </figure>
+        <figure>
+          <div class="panel" style="background: var(--linen); border: 1px solid var(--rule); padding: 32px;">
+            <svg viewBox="0 0 520 200" width="100%" role="img" aria-label="Field and swoosh line built from the S-curve">
+              <path id="g-field" d="" fill="#2C4159"></path>
+              <path id="g-sw" d="" fill="#D4B26A"></path>
+              <g id="g-ball"></g>
+              <text x="40" y="40" font-family="Geist, sans-serif" font-size="13" fill="#6E5240">Field: everything below the curve</text>
+              <text x="40" y="62" font-family="Geist, sans-serif" font-size="13" fill="#6E5240">Swoosh: tapered line along the edge</text>
+            </svg>
+          </div>
+          <figcaption><b>Two uses.</b> As the top edge of a solid <b>field</b>, or as a tapered gold <b>swoosh</b> riding that edge with the ball resting on it. No other shapes, outlines or repeats of the curve.</figcaption>
+        </figure>
+      </div>
+      <ul class="rules">
+        <li>Use the curve once per layout, at the bottom. It never frames the top or sides.</li>
+        <li>The field is a single solid colour: Court Navy or Travertine.</li>
+        <li>The field comes in two depths. <b>Standard</b> holds the logo and web address. <b>Deep</b> holds a headline and date line too.</li>
+        <li>Text inside the field is right-aligned, where the field is tallest.</li>
+        <li>The ball stays inside the page margin. Nothing sits closer to the edge than 72 px on a 1080 px post.</li>
+        <li>No gradients, stacked bands or drop shadows on the field.</li>
+      </ul>
+    </section>
+
+    <section id="layouts" aria-labelledby="h-layouts">
+      <div class="eyebrow">07 · Layouts</div>
+      <h2 id="h-layouts">Posts and posters</h2>
+      <p class="lede">Every layout reads in the same order: what’s happening, when, then who it’s from. The headline leads. The logo signs off, bottom right.</p>
+      <h3>Illustration</h3>
+      <div class="grid4" id="art"></div>
+      <p>On a flat background the headline and date line sit top left, on the page itself. The logo and web address sign off bottom right, on the background or inside a standard S horizon.</p>
+      <h3>Photography</h3>
+      <div class="grid4" id="photos"></div>
+      <p>Nothing is typeset on a photo. A post with a message uses the deep S horizon, with everything inside the field. A post that is simply a picture uses the standard depth, with only the logo and web address.</p>
+      <h3>Grid, at 1080 × 1350</h3>
+      <ul class="rules">
+        <li><b>Margins:</b> 72 px left, right and top; 64 px at the bottom.</li>
+        <li><b>Headline:</b> Italiana, caps, tracked +0.05em. 150 px top left on illustrations; 96 px inside a deep field.</li>
+        <li><b>Date line:</b> Geist Medium, caps, 34–36 px, directly under the headline.</li>
+        <li><b>Sign-off:</b> logo 290 px wide (small cut), web address in Geist Mono 26 px beneath it, right-aligned.</li>
+        <li><b>Standard field:</b> the S-curve runs from 1330 px on the left up to 1034 px on the right. <b>Deep field:</b> from 1070 px up to 774 px.</li>
+        <li><b>Logo colour:</b> Linen in a navy field, Court Navy in a travertine field.</li>
+        <li><b>Illustration:</b> line art only. Depth comes from line weight, spacing and overlap; no shading or gradients. Gold appears only on the ball and its flight path.</li>
+      </ul>
+      <p>Ready-made S horizon overlays for all of these are in the downloads, in four formats.</p>
+    </section>
+
+    <section id="photo" aria-labelledby="h-photo">
+      <div class="eyebrow">08 · Photography</div>
+      <h2 id="h-photo">Natural, unfiltered</h2>
+      <div class="grid2" style="align-items: start;">
+        <figure><img class="photo" src="assets/natural-fullbleed.jpg" alt="A player hitting a forehand at the net, in natural colour"><figcaption><b>Natural colour.</b> No duotones, tints or heavy filters.</figcaption></figure>
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <ul class="rules">
+            <li>Use photos in natural colour. Correct exposure and white balance only.</li>
+            <li>Real play and real people: mid-rally, between points, at the lounge. Avoid stiff, posed group shots.</li>
+            <li>Keep the picture clean. No logo, headline or text on the photo itself: all of it goes in the S horizon field.</li>
+            <li>Frame with the field in mind. The bottom right of the picture will be covered, so keep faces and the ball in the upper two thirds.</li>
+            <li>Favour golden hour and evening light. The skyline and sky are part of the brand.</li>
+            <li>Watch what else is in frame. Other brands’ logos on paddles, shirts and banners end up in SkyCourts posts.</li>
+          </ul>
+          <p class="note">Social posts need at least 1080 × 1350. Print and website heroes need originals of at least 3000 px on the long side. The venue pictures in these examples are architect’s renders, standing in until there is real photography.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="apps" aria-labelledby="h-apps">
+      <div class="eyebrow">09 · Applications</div>
+      <h2 id="h-apps">In the venue</h2>
+      <h3>Directional signs</h3>
+      <div class="grid2">
+        <figure><img class="photo" src="assets/sign-post.jpg" alt="Rooftop fingerpost sign"><figcaption><b>Rooftop fingerpost.</b> Court Navy blades with Linen Geist SemiBold caps; Courts, the main destination, in Lamplight Gold. Teak post.</figcaption></figure>
+        <figure><img class="photo" src="assets/sign-wall.jpg" alt="Wall directory sign"><figcaption><b>Wall directory.</b> Court Navy strips between Teak rails. On a rail this narrow, use the small cut of the logo in Linen, or the monogram. Arrow directions are placeholders until the floor plan is set.</figcaption></figure>
+      </div>
+      <ul class="rules">
+        <li>Sign lettering is Geist SemiBold, never Italiana: it has to be read at a distance and at a glance.</li>
+        <li>Allow about 25 mm of letter height for every 3 m of reading distance.</li>
+        <li>Linen lettering goes on Court Navy blades, not directly on teak, where the wood grain cuts the contrast.</li>
+      </ul>
+      <h3>Staff uniform</h3>
+      <div class="grid3" id="polos"></div>
+      <ul class="rules">
+        <li>One plain piqué polo for every role.</li>
+        <li><b>Chest, printed:</b> the logo’s small cut, 90–100 mm wide, screen print or heat transfer.</li>
+        <li><b>Chest, embroidered:</b> the bold monogram, 45–50 mm wide. The full logo’s hairlines can’t be stitched at chest size.</li>
+        <li><b>Back:</b> the logo across the shoulders, 220 mm wide or more, printed.</li>
+        <li>Linen print on navy and teak polos; Court Navy print on travertine.</li>
+      </ul>
+    </section>
+
+    <section id="files" aria-labelledby="h-files">
+      <div class="eyebrow">10 · Downloads</div>
+      <h2 id="h-files">Downloads</h2>
+      <div class="dlrow">
+        <a class="dlbtn" href="downloads/estancia-skycourts-logo-pack-v1-1.zip" download>Logo, monogram &amp; icons <span>ZIP</span></a>
+        <a class="dlbtn" href="downloads/estancia-skycourts-s-horizon-v1-1.zip" download>S horizon overlays <span>ZIP · 32 SVGs</span></a>
+        <a class="dlbtn" href="downloads/estancia-skycourts-fonts.zip" download>Fonts <span>ZIP</span></a>
+      </div>
+      <h3>Logo</h3>
+      <p>SVG and PDF are the vector masters: send these to printers, sign makers and embroiderers. PNGs have a transparent background, for slides and documents. Every file includes the clear space.</p>
+      <div class="files" id="f-logo"></div>
+      <h3>Monogram, rally line &amp; icons</h3>
+      <div class="files" id="f-mark"></div>
+      <h3>S horizon</h3>
+      <p>Each file is the field (and swoosh) on a transparent background. Place it as the top layer over a photo or illustration, at full width, aligned to the bottom edge. Then set the text in the field.</p>
+      <div class="tablewrap">
+        <table class="shtable">
+          <thead><tr><th>Version</th><th>Post 4:5<span>1080 × 1350</span></th><th>Square 1:1<span>1080 × 1080</span></th><th>Story 9:16<span>1080 × 1920</span></th><th>Poster A-size<span>A4, A3, A2…</span></th></tr></thead>
+          <tbody id="sh"></tbody>
+        </table>
+      </div>
+      <p>For other sizes, scale the closest file to the full width of the artwork. Don’t stretch it to a different ratio: the curve must keep its shape.</p>
+      <h3>Fonts</h3>
+      <p>Italiana, Geist and Geist Mono are included in the fonts pack with their licences, and are also on Google Fonts: <a href="https://fonts.google.com/specimen/Italiana" rel="noopener">Italiana</a>, <a href="https://fonts.google.com/specimen/Geist" rel="noopener">Geist</a>, <a href="https://fonts.google.com/specimen/Geist+Mono" rel="noopener">Geist Mono</a>.</p>
+    </section>
+
+    <section id="changes" aria-labelledby="h-changes">
+      <div class="eyebrow">11 · Changes &amp; open items</div>
+      <h2 id="h-changes">What changed</h2>
+      <div>
+        <div class="change"><b>Logo</b><div>Two cuts, display and small, with minimum sizes measured from the artwork. Black and white one-colour versions and PDF masters added. Logo colours reduced to Court Navy, Linen and Lamplight Gold: the Travertine, Midnight and Estancia Gold logos are retired.</div></div>
+        <div class="change"><b>Monogram</b><div>One symbol instead of two. Logomark B is now the monogram, with one avatar. Logomark A becomes the rally line, a decoration. A bold cut is added for embroidery and very small sizes.</div></div>
+        <div class="change"><b>Colour</b><div>Palette grouped into core, support and accent. Estancia Gold deepened from #8E7731 to #85621F so it can carry text on Linen. CMYK starting values added.</div></div>
+        <div class="change"><b>Layouts</b><div>The headline leads and the logo signs off, instead of the two stacked at the top. Nothing is typeset on photos: a deep S horizon holds the message. Minimum text size set. The ball on the swoosh moved inside the margin.</div></div>
+        <div class="change"><b>Typography</b><div>Size table added for posts and web. Fonts are bundled with the guidelines.</div></div>
+        <div class="change"><b>Cover line</b><div>Removed until the tagline is written.</div></div>
+      </div>
+      <h3>Still open</h3>
+      <ul class="rules">
+        <li><b>Name, tagline and voice:</b> confirm the spelling in text; write the tagline and a short guide to tone.</li>
+        <li><b>Web address and handles:</b> replace the placeholder in the examples.</li>
+        <li><b>Use of the Estancia name:</b> confirm with the mall’s owner how their name may appear in the logo and alongside their own branding.</li>
+        <li><b>Photography:</b> a shoot at the venue, framed for the S horizon.</li>
+        <li><b>Print colour:</b> proof the CMYK values and choose Pantone matches.</li>
+        <li><b>Stacked logo</b> for square spaces.</li>
+        <li><b>Floor plan</b> for sign positions and arrow directions.</li>
+        <li><b>Sign and uniform pictures</b> still show the 1.0 artwork.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer><span>Estancia SkyCourts · Brand guidelines v1.1 · preview</span><span>January 2027</span></footer>
+
+<script>
+/* ---------- colour ---------- */
+const lum = (h) => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+const rgb = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(', ');
+const C = {
+  navy: ['Court Navy', '#2C4159', 'Primary. Logo, headlines, fields, sign faces.', '#F3EDE4', '81 · 55 · 27 · 52'],
+  travertine: ['Travertine', '#E4D6C5', 'Panels and fields on light layouts.', '#2C4159', '13 · 16 · 24 · 0'],
+  linen: ['Linen', '#F3EDE4', 'The page. Text and logo on dark.', '#2C4159', '6 · 7 · 12 · 0'],
+  midnight: ['Midnight Court', '#18222F', 'Dark backgrounds, night and event layouts.', '#F3EDE4', '84 · 62 · 36 · 80'],
+  teak: ['Teak', '#6E5240', 'Warmth: rails, posts, merchandise, captions.', '#F3EDE4', '51 · 61 · 71 · 35'],
+  gold: ['Lamplight Gold', '#D4B26A', 'Accent on dark: ball, swoosh, one key line.', '#18222F', '19 · 29 · 65 · 3'],
+  estgold: ['Estancia Gold', '#85621F', 'Accent on light: ball, swoosh, one key line.', '#F3EDE4', '33 · 48 · 95 · 36'],
+  sky: ['Open Sky', '#A9C1D6', 'Secondary text on navy. Use lightly.', '#18222F', '38 · 18 · 10 · 0']
+};
+const sw = (k) => { const [n, h, role, fg] = C[k]; return `<div class="sw"><div class="chip" style="background:${h};color:${fg}">${h}</div><div class="info"><span class="nm">${n}</span><span class="codes">RGB ${rgb(h)}</span><span class="role">${role}</span></div></div>`; };
+document.getElementById('sw-core').innerHTML = ['navy', 'travertine', 'linen'].map(sw).join('');
+document.getElementById('sw-support').innerHTML = ['midnight', 'teak'].map(sw).join('');
+document.getElementById('sw-accent').innerHTML = ['gold', 'estgold', 'sky'].map(sw).join('');
+const PAIRS = [['linen', 'midnight'], ['navy', 'linen'], ['linen', 'navy'], ['sky', 'midnight'], ['gold', 'midnight'], ['navy', 'travertine'], ['linen', 'teak'], ['teak', 'linen'], ['sky', 'navy'], ['gold', 'navy'], ['teak', 'travertine'], ['estgold', 'linen'], ['estgold', 'travertine']]
+  .map(([f, b]) => ({ f: C[f], b: C[b], r: cr(C[f][1], C[b][1]) })).sort((x, y) => y.r - x.r);
+document.getElementById('pairs').innerHTML = PAIRS.map(({ f, b, r }) =>
+  `<tr><td><span class="sample" style="background:${b[1]};color:${f[1]}">Aa 123</span></td><td>${f[0]} on ${b[0]}</td><td class="num">${r.toFixed(1)} : 1</td><td>${r >= 4.5 ? 'All text' : 'Large text and logo only'}</td></tr>`).join('');
+document.getElementById('cmyk').innerHTML = Object.values(C).map(([n, h, , , k]) =>
+  `<tr><td><span style="display:inline-block;width:14px;height:14px;background:${h};border:1px solid var(--rule);vertical-align:-2px;margin-right:10px"></span><b>${n}</b></td><td class="num">${h}</td><td class="num">${rgb(h)}</td><td class="num">${k}</td></tr>`).join('');
+
+/* ---------- S-curve ---------- */
+const fx = (n) => n.toFixed(1);
+const C1 = [0.512, 0.783], C2 = [0.548, 0.145];
+const below = (W, H, yL, yR) => `M0 ${H} L0 ${yL} C${fx(W * C1[0])} ${fx(yR + (yL - yR) * C1[1])} ${fx(W * C2[0])} ${fx(yR + (yL - yR) * C2[1])} ${W} ${yR} L${W} ${H} Z`;
+function swoosh(x0, x1, yL, yR, T) {
+  const P = [[x0, yL], [x0 + (x1 - x0) * C1[0], yR + (yL - yR) * C1[1]], [x0 + (x1 - x0) * C2[0], yR + (yL - yR) * C2[1]], [x1, yR]];
+  const top = [], bot = [];
+  for (let i = 0; i <= 60; i++) {
+    const t = i / 60, m = 1 - t;
+    const x = m*m*m*P[0][0] + 3*m*m*t*P[1][0] + 3*m*t*t*P[2][0] + t*t*t*P[3][0];
+    const y = m*m*m*P[0][1] + 3*m*m*t*P[1][1] + 3*m*t*t*P[2][1] + t*t*t*P[3][1];
+    const dx = 3*m*m*(P[1][0]-P[0][0]) + 6*m*t*(P[2][0]-P[1][0]) + 3*t*t*(P[3][0]-P[2][0]);
+    const dy = 3*m*m*(P[1][1]-P[0][1]) + 6*m*t*(P[2][1]-P[1][1]) + 3*t*t*(P[3][1]-P[2][1]);
+    const l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, h = (T / 2) * Math.pow(Math.sin(Math.PI * t), 0.85);
+    top.push(`${fx(x + nx * h)} ${fx(y + ny * h)}`); bot.push(`${fx(x - nx * h)} ${fx(y - ny * h)}`);
+  }
+  return 'M' + top.join(' L') + ' L' + bot.reverse().join(' L') + ' Z';
+}
+const circ = (x, y, r) => `M${fx(x - r)} ${fx(y)} A${fx(r)} ${fx(r)} 0 1 1 ${fx(x + r)} ${fx(y)} A${fx(r)} ${fx(r)} 0 1 1 ${fx(x - r)} ${fx(y)} Z`;
+const HOLES = [[0,-.402,.167],[-.402,0,.167],[.402,0,.167],[0,.402,.167]].concat([-117,-63,-27,27,63,117,153,207].map(a => [.8*Math.cos(a*Math.PI/180), .8*Math.sin(a*Math.PI/180), .12]));
+const ball = (x, y, r, c) => `<path fill-rule="evenodd" fill="${c}" d="${circ(x, y, r)} ${HOLES.map(([a, b, s]) => circ(x + a * r, y + b * r, s * r)).join(' ')}"></path>`;
+document.getElementById('g-field').setAttribute('d', below(520, 200, 196, 104));
+document.getElementById('g-sw').setAttribute('d', swoosh(0, 520, 190, 98, 9));
+document.getElementById('g-ball').innerHTML = ball(462, 82, 15, '#D4B26A');
+document.getElementById('gl-field').setAttribute('d', below(300, 130, 124, 42));
+
+/* ---------- example posts ---------- */
+const frame = (inner, bg) => `<div class="frame" style="background:${bg}"><div class="canvas" style="background:${bg}">${inner}</div></div>`;
+const WHEN = 'Saturday 16 January · 6 PM';
+const signoff = (logo, ink) => `<div class="so" style="color:${ink}"><img src="assets/logo-small-${logo}.svg" alt="Estancia SkyCourts"><span class="url">SKYCOURTS.PH</span></div>`;
+const overlay = (name) => `<img src="downloads/s-horizon/${name}-post-4x5.svg" alt="" style="left:0;top:0;width:1080px;max-width:none">`;
+const ART = [
+  { cap: '<b>0 · No border.</b> Light.', bg: '#F3EDE4', art: 'court-a-light.svg', ink: '#2C4159', ov: null, logo: 'navy', so: '#2C4159' },
+  { cap: '<b>0 · No border.</b> Dark.', bg: '#18222F', art: 'court-a-dark.svg', ink: '#F3EDE4', ov: null, logo: 'linen', so: '#F3EDE4' },
+  { cap: '<b>1 · S horizon.</b> Light, Court Navy field.', bg: '#F3EDE4', art: 'court-a-light.svg', ink: '#2C4159', ov: 's-horizon-navy', logo: 'linen', so: '#F3EDE4' },
+  { cap: '<b>1 · S horizon.</b> Dark, Travertine field.', bg: '#18222F', art: 'court-a-dark.svg', ink: '#F3EDE4', ov: 's-horizon-travertine', logo: 'navy', so: '#2C4159' }
+];
+document.getElementById('art').innerHTML = ART.map(a => `<figure>${frame(
+  `<img src="assets/${a.art}" alt="" style="left:0;top:360px;width:1080px;max-width:none">${a.ov ? overlay(a.ov) : ''}
+   <div class="hl" style="left:72px;top:80px;font-size:150px;color:${a.ink}">Open Play</div>
+   <div class="when" style="left:76px;top:244px;font-size:36px;color:${a.ink}">${WHEN}</div>${signoff(a.logo, a.so)}`, a.bg)}<figcaption>${a.cap}</figcaption></figure>`).join('');
+const PH = [
+  { cap: '<b>1 · S horizon, deep.</b> Court Navy field, with a message.', img: 'natural-fullbleed.jpg', alt: 'Player hitting a forehand at the net', ov: 's-horizon-deep-navy', logo: 'linen', ink: '#F3EDE4', msg: true },
+  { cap: '<b>2 · S horizon + swoosh, deep.</b> Travertine field, with a message.', img: 'natural-fullbleed.jpg', alt: 'Player hitting a forehand at the net', ov: 's-horizon-deep-swoosh-travertine', logo: 'navy', ink: '#2C4159', msg: true },
+  { cap: '<b>1 · S horizon.</b> Travertine field, picture only.', img: 'venue-walkway.jpg', alt: 'Pergola and walkway beside the courts', ov: 's-horizon-travertine', logo: 'navy', ink: '#2C4159', msg: false },
+  { cap: '<b>2 · S horizon + swoosh.</b> Court Navy field, picture only.', img: 'venue-walkway.jpg', alt: 'Pergola and walkway beside the courts', ov: 's-horizon-swoosh-navy', logo: 'linen', ink: '#F3EDE4', msg: false }
+];
+document.getElementById('photos').innerHTML = PH.map(p => `<figure>${frame(
+  `<img src="assets/${p.img}" alt="${p.alt}" style="left:0;top:0;width:1080px;height:1350px;max-width:none;object-fit:cover">${overlay(p.ov)}
+   <div class="so" style="color:${p.ink}">${p.msg ? `<div class="hl" style="position:static;font-size:96px;margin-right:-5px">Open Play</div><div class="when" style="position:static;font-size:34px;margin:14px -5px 40px 0">${WHEN}</div>` : ''}
+   <img src="assets/logo-small-${p.logo}.svg" alt="Estancia SkyCourts"><span class="url">SKYCOURTS.PH</span></div>`, '#999')}<figcaption>${p.cap}</figcaption></figure>`).join('');
+document.getElementById('polos').innerHTML = [['navy', 'Court Navy', ' Default for all staff.'], ['travertine', 'Travertine', ' Café and front desk, if a lighter option is wanted.'], ['teak', 'Teak', ' Optional, for events.']].map(([k, n, t]) =>
+  `<figure><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#F2EFEA"><img src="assets/polo-${k}-front.jpg" alt="${n} polo, front" style="width:100%;height:auto;display:block"><img src="assets/polo-${k}-back.jpg" alt="${n} polo, back" style="width:100%;height:auto;display:block"></div><figcaption><b>${n}.</b>${t}</figcaption></figure>`).join('');
+
+/* ---------- downloads ---------- */
+const D = 'downloads/';
+const row = (name, links) => `<div class="f">${name}<span>${links.map(([t, h]) => `<a href="${D}${h}" download>${t}</a>`).join('')}</span></div>`;
+const COLS = [['navy', 'Court Navy'], ['linen', 'Linen'], ['gold', 'Lamplight Gold'], ['black', 'Black'], ['white', 'White']];
+document.getElementById('f-logo').innerHTML =
+  COLS.map(([k, n]) => row(`Display cut · ${n}`, [['SVG', `logo/display/estancia-skycourts-logo-${k}.svg`], ['PDF', `logo/display/estancia-skycourts-logo-${k}.pdf`], ['PNG', `logo/display/estancia-skycourts-logo-${k}-3000.png`]])).join('') +
+  COLS.map(([k, n]) => row(`Small cut · ${n}`, [['SVG', `logo/small/estancia-skycourts-logo-small-${k}.svg`], ['PDF', `logo/small/estancia-skycourts-logo-small-${k}.pdf`], ['PNG', `logo/small/estancia-skycourts-logo-small-${k}-1200.png`]])).join('');
+document.getElementById('f-mark').innerHTML =
+  COLS.map(([k, n]) => row(`Monogram · ${n}`, [['SVG', `monogram/estancia-skycourts-monogram-${k}.svg`], ['PDF', `monogram/estancia-skycourts-monogram-${k}.pdf`]])).join('') +
+  COLS.map(([k, n]) => row(`Monogram, bold cut · ${n}`, [['SVG', `monogram/estancia-skycourts-monogram-bold-${k}.svg`], ['PDF', `monogram/estancia-skycourts-monogram-bold-${k}.pdf`]])).join('') +
+  COLS.slice(0, 3).map(([k, n]) => row(`Rally line · ${n}`, [['SVG', `rally-line/estancia-skycourts-rally-line-${k}.svg`]])).join('') +
+  [['navy', 'Navy'], ['travertine', 'Travertine'], ['midnight', 'Midnight']].map(([k, n]) => row(`Avatar · ${n}`, [['SVG', `avatar/estancia-skycourts-avatar-${k}.svg`], ['PNG', `avatar/estancia-skycourts-avatar-${k}-1000.png`]])).join('') +
+  row('App icon · Navy', [['SVG', 'icons/estancia-skycourts-app-icon-navy.svg'], ['512', 'icons/estancia-skycourts-app-icon-navy-512.png'], ['180', 'icons/estancia-skycourts-app-icon-navy-180.png']]) +
+  row('Favicon · Navy', [['SVG', 'icons/estancia-skycourts-favicon-navy.svg'], ['32', 'icons/estancia-skycourts-favicon-navy-32.png'], ['16', 'icons/estancia-skycourts-favicon-navy-16.png']]);
+const FM = [['post-4x5', '4/5'], ['square-1x1', '1/1'], ['story-9x16', '9/16'], ['poster-a-series', '1/1.414']];
+const VAR = [];
+for (const [dk, dn, dd] of [['', 'S horizon', 'Standard · logo and web address'], ['-deep', 'S horizon, deep', 'Deep · headline, date and logo']])
+  for (const [sk, sn] of [['', ''], ['-swoosh', ' + swoosh']])
+    for (const [ck, cn] of [['navy', 'Court Navy field'], ['travertine', 'Travertine field']])
+      VAR.push([`s-horizon${dk}${sk}-${ck}`, dn + sn, `${cn}${sk ? (ck === 'navy' ? ', Lamplight Gold swoosh' : ', Estancia Gold swoosh') : ''}`, dd]);
+document.getElementById('sh').innerHTML = VAR.map(([v, n, d, dd]) => `<tr><th scope="row"><b>${n}</b><span>${d}</span><span>${dd}</span></th>${FM.map(([fk, ar]) =>
+  `<td><a class="shz" href="${D}s-horizon/${v}-${fk}.svg" download><span class="th" style="aspect-ratio:${ar}"><img src="${D}s-horizon/${v}-${fk}.svg" alt=""></span>SVG</a></td>`).join('')}</tr>`).join('');
+
+function fit() { document.querySelectorAll('.frame').forEach(fr => { fr.querySelector('.canvas').style.transform = `scale(${fr.clientWidth / 1080})`; }); }
+window.addEventListener('resize', fit); fit();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+</script>
+</body>
+</html>
